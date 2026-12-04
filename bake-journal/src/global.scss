@@ -34,4 +34,42 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* @import '@ionic/angular/css/palettes/dark.system.css'; */
+
+/* Design */
+:root {
+    --font-body: 'Nunito', sans-serif;
+    --font-display: 'Pacifico', cursive; 
+  
+    --cream: #FFF8EF; 
+    --cocoa: #3B2418;     
+    --cinnamon: #9A5B2E;  
+  
+    /* Background + text */
+    --ion-background-color: var(--cream);
+    --ion-text-color: var(--cocoa);
+    --ion-font-family: var(--font-body);
+  
+    /* Top toolbar */
+    --ion-toolbar-background: var(--cream);
+    --ion-toolbar-color: var(--cocoa);
+  
+    /* Bottom tab bar */
+    --ion-tab-bar-background: var(--cream);
+    --ion-tab-bar-color: #B08D74;
+    --ion-tab-bar-color-selected: var(--cinnamon);
+  
+    /* Primary color */
+    --ion-color-primary: #9A5B2E;
+    --ion-color-primary-rgb: 154, 91, 46;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255, 255, 255;
+    --ion-color-primary-shade: #884f28;
+    --ion-color-primary-tint: #a46b43;
+  }
+  
+  /* title */
+  ion-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
