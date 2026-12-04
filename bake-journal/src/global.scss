@@ -38,12 +38,18 @@
 
 /* Design */
 :root {
+    /* Fonts */
     --font-body: 'Nunito', sans-serif;
-    --font-display: 'Pacifico', cursive; 
-  
-    --cream: #FFF8EF;      /* background */
-    --cocoa: #3B2418;     
-    --cinnamon: #9A5B2E;  
+    --font-display: 'Pacifico', cursive;
+    --font-hand: 'Caveat', cursive;
+
+    /* Base colors */
+    --cream: #FFF8EF;
+    --cocoa: #3B2418; 
+    --cinnamon: #9A5B2E; 
+
+    --font-title: 'Fraunces', Georgia, serif;
+    --cocoa-muted: #6E5444;     
   
     /* Background + text */
     --ion-background-color: var(--cream);
@@ -70,6 +76,6 @@
   
   /* title */
   ion-title {
-    font-family: var(--font-display);
-    font-weight: 400;
+    font-family: var(--font-title);
+    font-weight: 600;
   }
