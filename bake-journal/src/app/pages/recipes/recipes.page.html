@@ -1,5 +1,12 @@
 <ion-content>
-  <app-page-header title="Recipes"></app-page-header>
+  <app-page-header title="Recipes">
+    <a class="add-btn" routerLink="/recipes/new" aria-label="New recipe">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 5v14M5 12h14"></path>
+      </svg>
+    </a>
+  </app-page-header>
 
   <section class="recipes">
     @if (recipes().length > 0) {
@@ -12,7 +19,7 @@
     } @else if (loaded()) {
       <div class="empty">
         <p class="empty__title">No recipes yet</p>
-        <p class="empty__text">Your saved recipes will show up here.</p>
+        <p class="empty__text">Tap + to add your first one.</p>
       </div>
     }
   </section>

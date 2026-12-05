@@ -30,3 +30,14 @@
     margin: 6px 0 0;
     color: var(--cocoa-muted);
   }
+
+  .add-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--cinnamon);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }

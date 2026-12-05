@@ -1,19 +1,17 @@
-export type Category = 'Cookies' | 'Cakes' | 'Bread' | 'Pies & tarts' | 'Other';
-export type Unit = 'cup' | 'tbsp' | 'tsp' | 'g' | 'ml' | 'piece';
+export type Unit = 'cup' | 'tbsp' | 'tsp' | 'g' | 'kg' | 'ml' | 'l' | 'oz' | 'lb';
 
 export interface Ingredient {
-  amount: number;
-  unit: Unit;
+  amount?: number; 
+  unit?: Unit; 
   name: string;
 }
 
 export interface Recipe {
   id: string;
   name: string;
-  category: Category;
-  makes: number;
+  makes: number;  
   makesLabel: string;
-  minutes: number;
+  minutes: number; 
   ingredients: Ingredient[];
   steps: string[];
   coverPhoto?: string;

@@ -1,13 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { Recipe } from '../../models/recipe';
 
-const CATEGORY_TINTS: Record<string, string> = {
-  'Cookies': '#F6E3A1',
-  'Cakes': '#F2C7D0',
-  'Bread': '#EBD3B5',
-  'Pies & tarts': '#F5C9A6',
-  'Other': '#E3D5C8',
-};
+const TINTS = ['#F6E3A1', '#F2C7D0', '#EBD3B5', '#C9DCBC', '#F5C9A6', '#D6DDF2'];
 
 @Component({
   selector: 'app-recipe-row',
@@ -18,12 +12,17 @@ export class RecipeRowComponent {
   @Input({ required: true }) recipe!: Recipe;
 
   get tint(): string {
-    return CATEGORY_TINTS[this.recipe.category] ?? '#E3D5C8';
+    let hash = 0;
+    for (const ch of this.recipe.name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+    return TINTS[hash % TINTS.length];
   }
 
   get details(): string {
     const r = this.recipe;
-    return `${r.category} · ${r.makes} ${r.makesLabel} · ${formatTime(r.minutes)}`;
+    const parts: string[] = [];
+    if (r.makes) parts.push(`${r.makes} ${r.makesLabel}`.trim());
+    if (r.minutes) parts.push(formatTime(r.minutes));
+    return parts.join(' · ');
   }
 }
 

@@ -1,0 +1,256 @@
+.form {
+    padding: 12px 16px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Name */
+  .name-label {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    color: var(--cocoa-muted);
+  }
+  .name-input {
+    margin-top: 2px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid #E2D0BE;
+    background: transparent;
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.625rem;
+    color: var(--cocoa);
+    &:focus { border-bottom-color: var(--cinnamon); outline: none; }
+  }
+  
+  /* Makes _ in _ hr _ min */
+  .makes {
+    margin: 18px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .token {
+    height: 36px;
+    border: 0;
+    border-radius: 8px;
+    background: #F3E6D6;
+    text-align: center;
+    font: inherit;
+    font-weight: 800;
+    color: var(--cocoa);
+    appearance: textfield;
+    -moz-appearance: textfield;
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  }
+  .token--num   { width: 44px; }
+  .token--hr    { width: 36px; }
+  .token--label { width: 72px; }
+  
+  /* Sections */
+  section { margin-top: 24px; }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    margin: 0;
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.25rem;
+  }
+  .chip-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1.5px solid #E2D0BE;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #7A4520;
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.8125rem;
+  }
+  
+  .paste-card {
+    border: 1.5px dashed #D9BFA5;
+    border-radius: 18px;
+    padding: 18px 16px;
+    background: #FBF1E4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+  .paste-card__title { margin: 0; font-weight: 700; }
+  .paste-card__btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--cocoa);
+    color: var(--cream);
+    font: inherit;
+    font-weight: 800;
+  }
+  .paste-card__hint {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cocoa-muted);
+  }
+  
+  /* Ingredient list */
+  .ingredient-list { margin: 0; padding: 0; list-style: none; }
+  .ingredient {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+    border-bottom: 1px solid #EFE2D3;
+  }
+  .qty {
+    min-width: 70px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: #F6E9D8;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.9375rem;
+  }
+  .flag {
+    width: 8px;
+    height: 8px;
+    margin: 0 31px;
+    border-radius: 50%;
+    background: #C98A1E;
+    flex-shrink: 0;
+  }
+  .ingredient__name { flex: 1; min-width: 0; }
+  .ingredient__note {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #8A5A10;
+  }
+  .remove {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: #8A6E5C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Quick add */
+  .quick-add {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  
+    input {
+      flex: 1;
+      min-width: 0;
+      height: 48px;
+      box-sizing: border-box;
+      padding: 0 14px;
+      border: 1.5px solid #E2D0BE;
+      border-radius: 14px;
+      background: #FFFFFF;
+      font: inherit;
+      color: var(--cocoa);
+      &:focus { border: 2px solid var(--cinnamon); outline: none; }
+    }
+    button {
+      height: 48px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--cocoa);
+      color: var(--cream);
+      font: inherit;
+      font-weight: 800;
+    }
+  }
+  
+  /* Steps */
+  .steps {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 4px 14px;
+    border: 1.5px solid #E2D0BE;
+    border-radius: 14px;
+    font: inherit;
+    line-height: 32px;
+    color: var(--cocoa);
+    background-color: #FFFFFF;
+    background-image: repeating-linear-gradient(transparent 0 31px, #F0E2D2 31px 32px);
+    background-attachment: local;
+    background-position: 0 4px;
+    resize: none;
+    &:focus { border: 2px solid var(--cinnamon); outline: none; }
+  }
+  .steps-hint {
+    margin: 6px 2px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cocoa-muted);
+  }
+  .steps-count { font-weight: 800; color: #7A4520; }
+  
+  /* Errors */
+  .error {
+    margin: 6px 2px 0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #B3261E;
+  }
+  [aria-invalid="true"] { border-bottom-color: #B3261E !important; }
+  
+  .save-bar {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--cream);
+    border-top: 1px solid #EADBC8;
+  }
+  .save-btn {
+    width: 100%;
+    height: 52px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--cinnamon);
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+  
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  
+  button:focus-visible { outline: 2px solid var(--cinnamon); outline-offset: 2px; }
