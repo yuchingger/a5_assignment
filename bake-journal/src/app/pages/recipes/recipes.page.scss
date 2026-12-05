@@ -1,0 +1,32 @@
+.recipes {
+    padding: 0 16px 24px;
+  }
+  
+  .section-title {
+    margin: 24px 0 4px;
+    font-size: 0.9375rem;
+    font-weight: 800;
+  }
+  
+  .recipe-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  
+  .empty {
+    margin-top: 48px;
+    text-align: center;
+  }
+  
+  .empty__title {
+    margin: 0;
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.25rem;
+  }
+  
+  .empty__text {
+    margin: 6px 0 0;
+    color: var(--cocoa-muted);
+  }

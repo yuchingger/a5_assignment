@@ -1,3 +1,19 @@
 <ion-content>
   <app-page-header title="Recipes"></app-page-header>
+
+  <section class="recipes">
+    @if (recipes().length > 0) {
+      <h2 class="section-title">All recipes</h2>
+      <ul class="recipe-list">
+        @for (recipe of recipes(); track recipe.id) {
+          <li><app-recipe-row [recipe]="recipe"></app-recipe-row></li>
+        }
+      </ul>
+    } @else if (loaded()) {
+      <div class="empty">
+        <p class="empty__title">No recipes yet</p>
+        <p class="empty__text">Your saved recipes will show up here.</p>
+      </div>
+    }
+  </section>
 </ion-content>
