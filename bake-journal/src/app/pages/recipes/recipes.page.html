@@ -13,7 +13,11 @@
       <h2 class="section-title">All recipes</h2>
       <ul class="recipe-list">
         @for (recipe of recipes(); track recipe.id) {
-          <li><app-recipe-row [recipe]="recipe"></app-recipe-row></li>
+          <li>
+            <a class="row-link" [routerLink]="['/recipes', recipe.id]">
+              <app-recipe-row [recipe]="recipe"></app-recipe-row>
+            </a>
+          </li>
         }
       </ul>
     } @else if (loaded()) {

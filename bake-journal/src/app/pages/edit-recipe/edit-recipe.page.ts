@@ -125,11 +125,11 @@ export class EditRecipePage implements OnInit {
       ingredients: this.ingredients(),
       steps: toSteps(this.stepsText()),
     });
-    this.nav.navigateBack('/tabs/recipes');
+    this.nav.navigateBack(this.existing ? `/recipes/${this.existing.id}` : '/tabs/recipes');
   }
 
   cancel() {
-    this.nav.navigateBack('/tabs/recipes');
+    this.nav.navigateBack(this.existing ? `/recipes/${this.existing.id}` : '/tabs/recipes');
   }
 }
 

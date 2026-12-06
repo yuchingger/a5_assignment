@@ -1,0 +1,74 @@
+<ion-content [fullscreen]="true">
+  @if (recipe(); as r) {
+
+    <!-- Photo header -->
+    <div class="hero" [style.background]="tint()">
+      @if (r.coverPhoto) {
+        <img class="hero__img" [src]="r.coverPhoto" alt="" />
+      }
+      <div class="hero__bar">
+        <button type="button" class="round-btn" (click)="back()" aria-label="Back to recipes">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+        </button>
+        <a class="round-btn" [routerLink]="['/recipes', r.id, 'edit']" aria-label="Edit recipe">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>
+        </a>
+      </div>
+    </div>
+
+    <article class="sheet">
+      <h1 class="title">{{ r.name }}</h1>
+      @if (timeText()) {
+        <p class="meta">{{ timeText() }}</p>
+      }
+
+      <!-- Batch size -->
+      <div class="stepper" role="group" aria-label="Batch size">
+        <button type="button" (click)="less()" [disabled]="!canLess()" aria-label="Make less">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+               stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+        </button>
+        <span class="stepper__value" aria-live="polite">{{ yieldText() }}</span>
+        <button type="button" (click)="more()" [disabled]="!canMore()" aria-label="Make more">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+               stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        </button>
+      </div>
+
+      <!-- Ingredients checklist -->
+      <h2 class="section-title">
+        Ingredients
+        @if (factor() !== 1) {
+          <span class="badge">×{{ formatAmount(factor()) }}</span>
+        }
+      </h2>
+      <ul class="checklist">
+        @for (item of scaledIngredients(); track $index) {
+          <li>
+            <label class="check-row" [class.done]="isChecked($index)">
+              <input type="checkbox" class="check" [checked]="isChecked($index)" (change)="toggle($index)" />
+              <span>
+                @if (item.amount !== undefined) {
+                  <strong>{{ quantity(item) }}</strong>
+                }
+                {{ item.name }}
+              </span>
+            </label>
+          </li>
+        }
+      </ul>
+
+      <!-- Steps -->
+      @if (r.steps.length) {
+        <h2 class="section-title">Steps</h2>
+        <ol class="steps">
+          @for (step of r.steps; track $index) {
+            <li><span class="num" aria-hidden="true">{{ $index + 1 }}</span><span>{{ step }}</span></li>
+          }
+        </ol>
+      }
+    </article>
+  }
+</ion-content>

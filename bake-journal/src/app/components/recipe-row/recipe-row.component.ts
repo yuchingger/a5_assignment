@@ -1,7 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { Recipe } from '../../models/recipe';
-
-const TINTS = ['#F6E3A1', '#F2C7D0', '#EBD3B5', '#C9DCBC', '#F5C9A6', '#D6DDF2'];
+import { recipeTint, formatTime } from '../../utils/format';
 
 @Component({
   selector: 'app-recipe-row',
@@ -12,9 +11,7 @@ export class RecipeRowComponent {
   @Input({ required: true }) recipe!: Recipe;
 
   get tint(): string {
-    let hash = 0;
-    for (const ch of this.recipe.name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-    return TINTS[hash % TINTS.length];
+    return recipeTint(this.recipe.name);
   }
 
   get details(): string {
@@ -24,11 +21,4 @@ export class RecipeRowComponent {
     if (r.minutes) parts.push(formatTime(r.minutes));
     return parts.join(' · ');
   }
-}
-
-function formatTime(minutes: number): string {
-  if (minutes < 60) return `${minutes} min`;
-  const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
-  return rest ? `${hours} hr ${rest} min` : `${hours} hr`;
 }
