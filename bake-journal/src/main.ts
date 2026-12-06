@@ -18,3 +18,6 @@ bootstrapApplication(AppComponent, {
     provideRouter(routes, withPreloading(PreloadAllModules), withComponentInputBinding()),
   ],
 });
+
+import { defineCustomElements } from '@ionic/pwa-elements/loader';
+defineCustomElements(window);

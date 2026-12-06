@@ -6,6 +6,7 @@ import {
 } from '@ionic/angular';
 import { Clipboard } from '@capacitor/clipboard';
 import { RecipeStorage } from '../../services/recipe-storage';
+import { PhotoService } from '../../services/photo';
 import { Recipe, Ingredient } from '../../models/recipe';
 import { parseIngredientList, formatQuantity } from '../../utils/parse-ingredient';
 
@@ -19,6 +20,8 @@ export class EditRecipePage implements OnInit {
   private existing?: Recipe;
   isEditing = signal(false);
 
+  // Form fields
+  coverPhoto = signal<string | undefined>(undefined);
   name = signal('');
   makes = signal<number | null>(null);
   makesLabel = signal('');
@@ -28,6 +31,7 @@ export class EditRecipePage implements OnInit {
   newIngredient = signal('');
   stepsText = signal('');
 
+  // Feedback
   submitted = signal(false);
   clipboardError = signal('');
   stepCount = computed(() => toSteps(this.stepsText()).length);
@@ -40,6 +44,7 @@ export class EditRecipePage implements OnInit {
     private route: ActivatedRoute,
     private nav: NavController,
     private recipeStorage: RecipeStorage,
+    private photos: PhotoService,
   ) {}
 
   async ngOnInit() {
@@ -50,6 +55,7 @@ export class EditRecipePage implements OnInit {
 
     this.existing = r;
     this.isEditing.set(true);
+    this.coverPhoto.set(r.coverPhoto);
     this.name.set(r.name);
     this.makes.set(r.makes || null);
     this.makesLabel.set(r.makesLabel);
@@ -57,6 +63,17 @@ export class EditRecipePage implements OnInit {
     this.minutes.set(r.minutes % 60 || null);
     this.ingredients.set(r.ingredients);
     this.stepsText.set(r.steps.join('\n'));
+  }
+
+  // Photo
+
+  async addPhoto(from: 'camera' | 'album') {
+    const photo = await this.photos.pick(from);
+    if (photo) this.coverPhoto.set(photo);
+  }
+
+  removePhoto() {
+    this.coverPhoto.set(undefined);
   }
 
   // Ingredients
@@ -108,7 +125,7 @@ export class EditRecipePage implements OnInit {
     }
   }
 
-  // Save / cancel 
+  // Save / cancel
   async save() {
     this.submitted.set(true);
     if (!this.name().trim() || this.ingredients().length === 0) return;
@@ -124,11 +141,16 @@ export class EditRecipePage implements OnInit {
       minutes: hours * 60 + mins,
       ingredients: this.ingredients(),
       steps: toSteps(this.stepsText()),
+      coverPhoto: this.coverPhoto(),
     });
-    this.nav.navigateBack(this.existing ? `/recipes/${this.existing.id}` : '/tabs/recipes');
+    this.goBack();
   }
 
   cancel() {
+    this.goBack();
+  }
+
+  private goBack() {
     this.nav.navigateBack(this.existing ? `/recipes/${this.existing.id}` : '/tabs/recipes');
   }
 }
