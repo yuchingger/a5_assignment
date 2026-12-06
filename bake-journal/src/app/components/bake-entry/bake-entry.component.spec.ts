@@ -1,0 +1,18 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { BakeEntryComponent } from './bake-entry.component';
+
+describe('BakeEntryComponent', () => {
+  let component: BakeEntryComponent;
+  let fixture: ComponentFixture<BakeEntryComponent>;
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(BakeEntryComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

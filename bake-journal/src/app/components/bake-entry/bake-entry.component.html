@@ -1,0 +1,32 @@
+<article class="entry">
+    <time class="date" [attr.datetime]="isoDate">
+      <span class="date__day">{{ day }}</span>
+      <span class="date__weekday">{{ weekday }}</span>
+    </time>
+  
+    <div class="body">
+      @if (bake.photo) {
+        <img class="photo" [src]="bake.photo" [alt]="photoAlt" />
+      } @else {
+        <div class="photo photo--empty" [style.background]="tint" aria-hidden="true"></div>
+      }
+  
+      <div class="heading">
+        <h3 class="name">
+          {{ recipeName }}
+          <span class="attempt">· {{ attemptLabel }}</span>
+        </h3>
+        <span class="stars" role="img" [attr.aria-label]="'Rated ' + bake.rating + ' out of 5'">
+          @for (n of stars; track n) {
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" [class.on]="n <= bake.rating">
+              <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path>
+            </svg>
+          }
+        </span>
+      </div>
+  
+      @if (bake.notes) {
+        <p class="note">{{ bake.notes }}</p>
+      }
+    </div>
+  </article>

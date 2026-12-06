@@ -8,4 +8,26 @@
       Log a bake
     </a>
   </app-page-header>
+
+  <section class="journal">
+    @for (group of groups(); track group.label) {
+      <h2 class="month">{{ group.label }}</h2>
+      <div class="entries">
+        @for (entry of group.entries; track entry.bake.id) {
+          <app-bake-entry
+            [bake]="entry.bake"
+            [recipeName]="entry.recipeName"
+            [attempt]="entry.attempt">
+          </app-bake-entry>
+        }
+      </div>
+    } @empty {
+      @if (loaded()) {
+        <div class="empty">
+          <p class="empty__title">No bakes yet</p>
+          <p class="empty__text">Bake something, then tap “Log a bake” to remember how it went.</p>
+        </div>
+      }
+    }
+  </section>
 </ion-content>
