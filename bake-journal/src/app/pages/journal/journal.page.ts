@@ -1,6 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 import { PageHeaderComponent } from '../../components/page-header/page-header.component';
 
@@ -8,10 +7,7 @@ import { PageHeaderComponent } from '../../components/page-header/page-header.co
   selector: 'app-journal',
   templateUrl: './journal.page.html',
   styleUrls: ['./journal.page.scss'],
-  imports: [IonContent, PageHeaderComponent, CommonModule, FormsModule],
+  imports: [IonContent, PageHeaderComponent, RouterLink],
 })
-export class JournalPage implements OnInit {
-  constructor() {}
 
-  ngOnInit() {}
-}
+export class JournalPage {}

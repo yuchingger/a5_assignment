@@ -1,6 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { NavController, IonContent } from '@ionic/angular';
+import { NavController, IonContent, IonFooter } from '@ionic/angular';
 import { RecipeStorage } from '../../services/recipe-storage';
 import { Recipe, Ingredient } from '../../models/recipe';
 import { formatAmount, formatQuantity } from '../../utils/parse-ingredient';
@@ -12,8 +12,9 @@ const FACTORS = [0.5, 1, 1.5, 2, 3, 4];
   selector: 'app-recipe-detail',
   templateUrl: './recipe-detail.page.html',
   styleUrls: ['./recipe-detail.page.scss'],
-  imports: [IonContent, RouterLink],
+  imports: [IonContent, IonFooter, RouterLink],
 })
+
 export class RecipeDetailPage {
   recipe = signal<Recipe | undefined>(undefined);
   factor = signal(1);

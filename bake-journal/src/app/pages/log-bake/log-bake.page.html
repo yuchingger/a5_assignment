@@ -1,0 +1,81 @@
+<ion-content [fullscreen]="true">
+  <div class="photo">
+    <button type="button" class="round-btn photo__close" (click)="close()" aria-label="Close without saving">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+           stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+
+    @if (photo()) {
+      <img class="photo__img" [src]="photo()" alt="Photo of your bake" />
+      <div class="photo__actions">
+        <button type="button" class="photo__chip" (click)="addPhoto('camera')">Retake</button>
+        <button type="button" class="photo__chip" (click)="addPhoto('album')">Change</button>
+      </div>
+    } @else {
+      <div class="photo__empty">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 8h3l2-3h8l2 3h3v11H3z"></path><circle cx="12" cy="13" r="3.5"></circle>
+        </svg>
+        <p class="photo__title">How did it come out?</p>
+        <div class="photo__buttons">
+          <button type="button" class="photo__btn photo__btn--primary" (click)="addPhoto('camera')">Take photo</button>
+          <button type="button" class="photo__btn" (click)="addPhoto('album')">Choose from album</button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="sheet">
+    <h1 class="title">Log a bake</h1>
+
+    <!-- Which recipe -->
+    <div class="field">
+      <label for="recipe">What did you bake?</label>
+      @if (recipes().length) {
+        <select id="recipe" [(ngModel)]="recipeId" [attr.aria-invalid]="recipeMissing()">
+          <option value="" disabled>Choose a recipe</option>
+          @for (r of recipes(); track r.id) {
+            <option [value]="r.id">{{ r.name }}</option>
+          }
+        </select>
+      } @else if (loaded()) {
+        <p class="hint">Add a recipe first, then come back to log your bake.</p>
+      }
+      @if (recipeMissing()) {
+        <p class="error">Which recipe did you bake?</p>
+      }
+    </div>
+
+    <!-- Rating -->
+    <fieldset class="field">
+      <legend>How did it turn out?</legend>
+      <div class="stars">
+        @for (n of stars; track n) {
+          <button type="button" class="star" [class.star--on]="n <= rating()" (click)="rating.set(n)"
+                  [attr.aria-label]="n + (n === 1 ? ' star' : ' stars')" [attr.aria-pressed]="n === rating()">
+            <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path>
+            </svg>
+          </button>
+        }
+      </div>
+      @if (ratingMissing()) {
+        <p class="error">Tap a star to rate it.</p>
+      }
+    </fieldset>
+
+    <!-- Notes -->
+    <div class="field">
+      <label for="notes">Notes for next time</label>
+      <textarea id="notes" class="notes" rows="3" [(ngModel)]="notes"
+                placeholder="What would you change?"></textarea>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <div class="save-bar">
+    <button type="button" class="save-btn" (click)="save()">Save to journal</button>
+  </div>
+</ion-footer>
