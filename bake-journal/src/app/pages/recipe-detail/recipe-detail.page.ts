@@ -5,6 +5,8 @@ import { RecipeStorage } from '../../services/recipe-storage';
 import { Recipe, Ingredient } from '../../models/recipe';
 import { formatAmount, formatQuantity } from '../../utils/parse-ingredient';
 import { formatTime, recipeTint } from '../../utils/format';
+import { BakeStorage } from '../../services/bake-storage';
+import { Bake } from '../../models/bake';
 
 const FACTORS = [0.5, 1, 1.5, 2, 3, 4];
 
@@ -19,6 +21,7 @@ export class RecipeDetailPage {
   recipe = signal<Recipe | undefined>(undefined);
   factor = signal(1);
   checked = signal<Set<number>>(new Set());
+  lastBake = signal<Bake | undefined>(undefined);
 
   readonly quantity = formatQuantity;
   readonly formatAmount = formatAmount;
@@ -43,6 +46,17 @@ export class RecipeDetailPage {
     return r?.minutes ? formatTime(r.minutes) : '';
   });
 
+  lastNote = computed(() => {
+    const bake = this.lastBake();
+    if (!bake?.notes?.trim()) return null;
+    const date = new Date(bake.bakedAt);
+    return {
+      text: bake.notes.trim(),
+      label: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      iso: date.toISOString().slice(0, 10),
+    };
+  });
+
   canLess = computed(() => FACTORS.indexOf(this.factor()) > 0);
   canMore = computed(() => FACTORS.indexOf(this.factor()) < FACTORS.length - 1);
 
@@ -50,6 +64,7 @@ export class RecipeDetailPage {
     private route: ActivatedRoute,
     private nav: NavController,
     private recipeStorage: RecipeStorage,
+    private bakeStorage: BakeStorage,
   ) {}
 
   async ionViewWillEnter() {
@@ -60,6 +75,9 @@ export class RecipeDetailPage {
       return;
     }
     this.recipe.set(r);
+
+    const bakes = await this.bakeStorage.getForRecipe(r.id);
+    this.lastBake.set(bakes[0]);
   }
 
   less() {

@@ -24,6 +24,14 @@
         <p class="meta">{{ timeText() }}</p>
       }
 
+      <!-- Note from the last bake -->
+      @if (lastNote(); as note) {
+        <p class="last-note">
+          <span class="sr-only">Note from your last bake, </span>
+          <time [attr.datetime]="note.iso">{{ note.label }}</time>: {{ note.text }}
+        </p>
+      }
+
       <!-- Batch size -->
       <div class="stepper" role="group" aria-label="Batch size">
         <button type="button" (click)="less()" [disabled]="!canLess()" aria-label="Make less">
