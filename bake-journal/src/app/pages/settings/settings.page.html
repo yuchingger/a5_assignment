@@ -1,3 +1,21 @@
 <ion-content>
   <app-page-header title="Settings"></app-page-header>
+
+  <section class="setting">
+    <div class="setting-head">
+      <h2 id="text-size-label">Text size</h2>
+      <span class="value">{{ sizeName() }}</span>
+    </div>
+
+    <ion-range aria-labelledby="text-size-label"
+               [min]="0" [max]="2" [step]="1"
+               [snaps]="true" [ticks]="true"
+               [value]="sizeIndex()"
+               (ionInput)="onSize($event)">
+      <span slot="start" class="a-small" aria-hidden="true">A</span>
+      <span slot="end" class="a-large" aria-hidden="true">A</span>
+    </ion-range>
+
+    <p class="hint">Easier to read from across the counter.</p>
+  </section>
 </ion-content>

@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Router, NavigationStart } from '@angular/router';
 import { IonApp, IonRouterOutlet } from '@ionic/angular';
+import { SettingsService } from './services/settings';
 
 @Component({
   selector: 'app-root',
@@ -8,7 +9,8 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular';
   imports: [IonApp, IonRouterOutlet],
 })
 export class AppComponent {
-  constructor(router: Router) {
+  constructor(router: Router, settings: SettingsService) {
+    void settings.load();
     router.events.subscribe((event) => {
       if (event instanceof NavigationStart) {
         (document.activeElement as HTMLElement | null)?.blur();

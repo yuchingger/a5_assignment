@@ -1,0 +1,62 @@
+.setting {
+    padding: 8px 16px 0;
+  }
+  
+  .setting-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  
+    h2 {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 800;
+    }
+  }
+  
+  .value {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--cinnamon);
+  }
+  
+  ion-range {
+    --bar-background: #EBDDCB;
+    --bar-background-active: var(--cinnamon);
+    --bar-height: 4px;
+    --knob-size: 26px;
+    padding: 0;
+  
+    &::part(knob) {
+      background: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(59, 36, 24, 0.25);
+    }
+    &::part(tick) {
+      background: #D9C6B0;
+    }
+    &::part(tick-active) {
+      background: var(--cinnamon);
+    }
+  }
+  
+  .a-small,
+  .a-large {
+    font-family: var(--font-title);
+    font-weight: 600;
+    color: var(--cocoa-muted);
+  }
+  .a-small {
+    margin-right: 14px;
+    font-size: 13px;
+  }
+  .a-large {
+    margin-left: 14px;
+    font-size: 24px;
+  }
+  
+  .hint {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cocoa-muted);
+  }
