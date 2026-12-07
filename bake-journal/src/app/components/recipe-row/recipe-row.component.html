@@ -1,18 +1,27 @@
 <div class="row">
-    @if (recipe.coverPhoto) {
-      <img class="thumb" [src]="recipe.coverPhoto" alt="" />
-    } @else {
-      <div class="thumb" [style.background]="tint" aria-hidden="true"></div>
-    }
-  
-    <div class="text">
-      <span class="name">{{ recipe.name }}</span>
-      <span class="details">{{ details }}</span>
-    </div>
-  
-    <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="2" stroke-linecap="round"
-         stroke-linejoin="round" aria-hidden="true">
-      <path d="M9 5l7 7-7 7"></path>
-    </svg>
+  @if (recipe.coverPhoto) {
+    <img class="thumb" [src]="recipe.coverPhoto" alt="" />
+  } @else {
+    <div class="thumb" [style.background]="tint" aria-hidden="true"></div>
+  }
+
+  <div class="text">
+    <span class="name">{{ recipe.name }}</span>
+    <span class="details">{{ details }}</span>
   </div>
+
+  <svg
+    class="chevron"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M9 5l7 7-7 7"></path>
+  </svg>
+</div>

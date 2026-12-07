@@ -9,19 +9,19 @@ const KEY = 'textSize';
 @Injectable({ providedIn: 'root' })
 export class SettingsService {
   readonly textSize = signal<TextSize>('normal');
-  async load() {
+  async load(): Promise<void> {
     const { value } = await Preferences.get({ key: KEY });
     if (value === 'normal' || value === 'large' || value === 'xlarge') {
       this.apply(value);
     }
   }
 
-  async setTextSize(size: TextSize) {
+  async setTextSize(size: TextSize): Promise<void> {
     this.apply(size);
     await Preferences.set({ key: KEY, value: size });
   }
 
-  private apply(size: TextSize) {
+  private apply(size: TextSize): void {
     this.textSize.set(size);
     document.documentElement.style.fontSize = `${SCALE[size] * 100}%`;
   }

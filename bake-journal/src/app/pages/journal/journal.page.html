@@ -1,9 +1,19 @@
 <ion-content>
   <app-page-header title="Journal">
     <a class="log-btn" routerLink="/bakes/new">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 8h3l2-3h8l2 3h3v11H3z"></path><circle cx="12" cy="13" r="3.5"></circle>
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 8h3l2-3h8l2 3h3v11H3z"></path>
+        <circle cx="12" cy="13" r="3.5"></circle>
       </svg>
       Log a bake
     </a>
@@ -11,23 +21,17 @@
 
   <section class="journal">
     @for (group of groups(); track group.label) {
-      <h2 class="month">{{ group.label }}</h2>
-      <div class="entries">
-        @for (entry of group.entries; track entry.bake.id) {
-          <app-bake-entry
-            [bake]="entry.bake"
-            [recipeName]="entry.recipeName"
-            [attempt]="entry.attempt">
-          </app-bake-entry>
-        }
-      </div>
-    } @empty {
-      @if (loaded()) {
-        <div class="empty">
-          <p class="empty__title">No bakes yet</p>
-          <p class="empty__text">Bake something, then tap “Log a bake” to remember how it went.</p>
-        </div>
+    <h2 class="month">{{ group.label }}</h2>
+    <div class="entries">
+      @for (entry of group.entries; track entry.bake.id) {
+      <app-bake-entry [bake]="entry.bake" [recipeName]="entry.recipeName" [attempt]="entry.attempt"> </app-bake-entry>
       }
-    }
+    </div>
+    } @empty { @if (loaded()) {
+    <div class="empty">
+      <p class="empty__title">No bakes yet</p>
+      <p class="empty__text">Bake something, then tap “Log a bake” to remember how it went.</p>
+    </div>
+    } }
   </section>
 </ion-content>

@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
-import { Bake } from '../../models/bake';
+
+import type { Bake } from '../../models/bake';
 import { recipeTint } from '../../utils/format';
 
 @Component({

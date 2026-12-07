@@ -1,12 +1,13 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { NavController, IonContent, IonFooter } from '@ionic/angular';
-import { RecipeStorage } from '../../services/recipe-storage';
-import { Recipe, Ingredient } from '../../models/recipe';
-import { formatAmount, formatQuantity } from '../../utils/parse-ingredient';
-import { formatTime, recipeTint } from '../../utils/format';
+import { IonContent, IonFooter, NavController } from '@ionic/angular';
+
+import type { Bake } from '../../models/bake';
+import type { Ingredient, Recipe } from '../../models/recipe';
 import { BakeStorage } from '../../services/bake-storage';
-import { Bake } from '../../models/bake';
+import { RecipeStorage } from '../../services/recipe-storage';
+import { formatTime, recipeTint } from '../../utils/format';
+import { formatAmount, formatQuantity } from '../../utils/parse-ingredient';
 
 const FACTORS = [0.5, 1, 1.5, 2, 3, 4];
 
@@ -16,8 +17,12 @@ const FACTORS = [0.5, 1, 1.5, 2, 3, 4];
   styleUrls: ['./recipe-detail.page.scss'],
   imports: [IonContent, IonFooter, RouterLink],
 })
-
 export class RecipeDetailPage {
+  private route = inject(ActivatedRoute);
+  private nav = inject(NavController);
+  private recipeStorage = inject(RecipeStorage);
+  private bakeStorage = inject(BakeStorage);
+
   recipe = signal<Recipe | undefined>(undefined);
   factor = signal(1);
   checked = signal<Set<number>>(new Set());
@@ -60,14 +65,7 @@ export class RecipeDetailPage {
   canLess = computed(() => FACTORS.indexOf(this.factor()) > 0);
   canMore = computed(() => FACTORS.indexOf(this.factor()) < FACTORS.length - 1);
 
-  constructor(
-    private route: ActivatedRoute,
-    private nav: NavController,
-    private recipeStorage: RecipeStorage,
-    private bakeStorage: BakeStorage,
-  ) {}
-
-  async ionViewWillEnter() {
+  async ionViewWillEnter(): Promise<void> {
     const id = this.route.snapshot.paramMap.get('id');
     const r = id ? await this.recipeStorage.get(id) : undefined;
     if (!r) {
@@ -80,12 +78,12 @@ export class RecipeDetailPage {
     this.lastBake.set(bakes[0]);
   }
 
-  less() {
+  less(): void {
     const i = FACTORS.indexOf(this.factor());
     if (i > 0) this.factor.set(FACTORS[i - 1]);
   }
 
-  more() {
+  more(): void {
     const i = FACTORS.indexOf(this.factor());
     if (i < FACTORS.length - 1) this.factor.set(FACTORS[i + 1]);
   }
@@ -94,19 +92,20 @@ export class RecipeDetailPage {
     return this.checked().has(index);
   }
 
-  toggle(index: number) {
+  toggle(index: number): void {
     this.checked.update((set) => {
       const next = new Set(set);
-      next.has(index) ? next.delete(index) : next.add(index);
+      if (next.has(index)) next.delete(index);
+      else next.add(index);
       return next;
     });
   }
 
-  back() {
+  back(): void {
     this.nav.navigateBack('/tabs/recipes');
   }
 
-  ionViewWillLeave() {
+  ionViewWillLeave(): void {
     (document.activeElement as HTMLElement | null)?.blur();
   }
 }

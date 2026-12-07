@@ -1,11 +1,12 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { NavController, IonContent, IonFooter } from '@ionic/angular';
-import { RecipeStorage } from '../../services/recipe-storage';
+
+import type { Recipe } from '../../models/recipe';
 import { BakeStorage } from '../../services/bake-storage';
 import { PhotoService } from '../../services/photo';
-import { Recipe } from '../../models/recipe';
+import { RecipeStorage } from '../../services/recipe-storage';
 
 @Component({
   selector: 'app-log-bake',
@@ -14,6 +15,12 @@ import { Recipe } from '../../models/recipe';
   imports: [IonContent, IonFooter, FormsModule],
 })
 export class LogBakePage {
+  private route = inject(ActivatedRoute);
+  private nav = inject(NavController);
+  private recipeStorage = inject(RecipeStorage);
+  private bakeStorage = inject(BakeStorage);
+  private photos = inject(PhotoService);
+
   readonly stars = [1, 2, 3, 4, 5];
 
   recipes = signal<Recipe[]>([]);
@@ -30,15 +37,7 @@ export class LogBakePage {
   recipeMissing = computed(() => this.submitted() && !this.recipeId());
   ratingMissing = computed(() => this.submitted() && this.rating() === 0);
 
-  constructor(
-    private route: ActivatedRoute,
-    private nav: NavController,
-    private recipeStorage: RecipeStorage,
-    private bakeStorage: BakeStorage,
-    private photos: PhotoService,
-  ) {}
-
-  async ionViewWillEnter() {
+  async ionViewWillEnter(): Promise<void> {
     this.recipes.set(await this.recipeStorage.getAll());
     // Opened from a recipe's "Log this bake"? Pre-select it.
     const fromRecipe = this.route.snapshot.queryParamMap.get('recipe');
@@ -46,12 +45,12 @@ export class LogBakePage {
     this.loaded.set(true);
   }
 
-  async addPhoto(from: 'camera' | 'album') {
+  async addPhoto(from: 'camera' | 'album'): Promise<void> {
     const photo = await this.photos.pick(from);
     if (photo) this.photo.set(photo);
   }
 
-  async save() {
+  async save(): Promise<void> {
     this.submitted.set(true);
     if (!this.recipeId() || this.rating() === 0) return;
 
@@ -64,7 +63,7 @@ export class LogBakePage {
     this.nav.navigateBack('/tabs/journal');
   }
 
-  close() {
+  close(): void {
     this.nav.back();
   }
 }

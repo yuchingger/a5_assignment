@@ -1,11 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonContent } from '@ionic/angular';
-import { PageHeaderComponent } from '../../components/page-header/page-header.component';
+
 import { BakeEntryComponent } from '../../components/bake-entry/bake-entry.component';
+import { PageHeaderComponent } from '../../components/page-header/page-header.component';
+import type { Bake } from '../../models/bake';
 import { BakeStorage } from '../../services/bake-storage';
 import { RecipeStorage } from '../../services/recipe-storage';
-import { Bake } from '../../models/bake';
 
 interface JournalEntry {
   bake: Bake;
@@ -25,19 +26,14 @@ interface MonthGroup {
   imports: [IonContent, PageHeaderComponent, BakeEntryComponent, RouterLink],
 })
 export class JournalPage {
+  private bakeStorage = inject(BakeStorage);
+  private recipeStorage = inject(RecipeStorage);
+
   groups = signal<MonthGroup[]>([]);
   loaded = signal(false);
 
-  constructor(
-    private bakeStorage: BakeStorage,
-    private recipeStorage: RecipeStorage,
-  ) {}
-
-  async ionViewWillEnter() {
-    const [bakes, recipes] = await Promise.all([
-      this.bakeStorage.getAll(),
-      this.recipeStorage.getAll(),
-    ]);
+  async ionViewWillEnter(): Promise<void> {
+    const [bakes, recipes] = await Promise.all([this.bakeStorage.getAll(), this.recipeStorage.getAll()]);
     const names = new Map(recipes.map((r) => [r.id, r.name]));
 
     const countSoFar = new Map<string, number>();

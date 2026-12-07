@@ -1,19 +1,40 @@
-import { Ingredient, Unit } from '../models/recipe';
+import type { Ingredient, Unit } from '../models/recipe';
 
 const UNIT_WORDS: Record<string, Unit> = {
-  cup: 'cup', cups: 'cup', c: 'cup',
-  tablespoon: 'tbsp', tablespoons: 'tbsp', tbsp: 'tbsp', tbs: 'tbsp',
-  teaspoon: 'tsp', teaspoons: 'tsp', tsp: 'tsp',
-  g: 'g', gram: 'g', grams: 'g',
+  cup: 'cup',
+  cups: 'cup',
+  c: 'cup',
+  tablespoon: 'tbsp',
+  tablespoons: 'tbsp',
+  tbsp: 'tbsp',
+  tbs: 'tbsp',
+  teaspoon: 'tsp',
+  teaspoons: 'tsp',
+  tsp: 'tsp',
+  g: 'g',
+  gram: 'g',
+  grams: 'g',
   kg: 'kg',
   ml: 'ml',
-  l: 'l', liter: 'l', liters: 'l',
-  oz: 'oz', ounce: 'oz', ounces: 'oz',
-  lb: 'lb', lbs: 'lb', pound: 'lb', pounds: 'lb',
+  l: 'l',
+  liter: 'l',
+  liters: 'l',
+  oz: 'oz',
+  ounce: 'oz',
+  ounces: 'oz',
+  lb: 'lb',
+  lbs: 'lb',
+  pound: 'lb',
+  pounds: 'lb',
 };
 
 const FRACTION_CHARS: Record<string, number> = {
-  '½': 1 / 2, '⅓': 1 / 3, '⅔': 2 / 3, '¼': 1 / 4, '¾': 3 / 4, '⅛': 1 / 8,
+  '½': 1 / 2,
+  '⅓': 1 / 3,
+  '⅔': 2 / 3,
+  '¼': 1 / 4,
+  '¾': 3 / 4,
+  '⅛': 1 / 8,
 };
 
 const AMOUNT = /^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?\s*[½⅓⅔¼¾⅛]?|[½⅓⅔¼¾⅛])\s*/;
@@ -58,7 +79,10 @@ export function parseIngredient(line: string): Ingredient | null {
 }
 
 export function parseIngredientList(text: string): Ingredient[] {
-  return text.split(/\r?\n/).map(parseIngredient).filter((i): i is Ingredient => i !== null);
+  return text
+    .split(/\r?\n/)
+    .map(parseIngredient)
+    .filter((i): i is Ingredient => i !== null);
 }
 
 export function formatAmount(amount: number): string {

@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
-import { Recipe } from '../../models/recipe';
+
+import type { Recipe } from '../../models/recipe';
 import { recipeTint, formatTime } from '../../utils/format';
 
 @Component({

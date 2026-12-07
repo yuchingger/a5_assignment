@@ -10,11 +10,11 @@ export class PhotoService {
         resultType: CameraResultType.DataUrl,
         quality: 70,
         width: 1200,
-        correctOrientation: true, 
+        correctOrientation: true,
       });
       return photo.dataUrl ?? null;
     } catch {
-      return null; 
+      return null;
     }
   }
 }

@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
+
+import type { Bake } from '../models/bake';
+
 import { db } from './db';
-import { Bake } from '../models/bake';
 
 @Injectable({ providedIn: 'root' })
 export class BakeStorage {
-
   async getAll(): Promise<Bake[]> {
     const all = await (await db).getAllFromIndex('bakes', 'by-date');
     return all.reverse();

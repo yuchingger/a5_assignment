@@ -1,6 +1,8 @@
 import { Injectable, signal } from '@angular/core';
+
+import type { Recipe } from '../models/recipe';
+
 import { db } from './db';
-import { Recipe } from '../models/recipe';
 
 @Injectable({ providedIn: 'root' })
 export class RecipeStorage {

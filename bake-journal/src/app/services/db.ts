@@ -1,6 +1,8 @@
-import { openDB, DBSchema } from 'idb';
-import { Recipe } from '../models/recipe';
-import { Bake } from '../models/bake';
+import type { DBSchema } from 'idb';
+import { openDB } from 'idb';
+
+import type { Bake } from '../models/bake';
+import type { Recipe } from '../models/recipe';
 
 interface BakeJournalDB extends DBSchema {
   recipes: {

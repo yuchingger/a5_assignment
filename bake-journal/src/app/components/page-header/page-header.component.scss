@@ -1,31 +1,31 @@
 .page-header {
-    padding: calc(env(safe-area-inset-top) + 20px) 16px 8px;
-  }
-  
-  .top-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    min-height: 44px;
-  }
-  
-  .brand {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    color: var(--cinnamon);
-  }
-  
-  .title {
-    margin: 14px 0 0;
-    font-family: var(--font-title);
-    font-weight: 600;
-    font-size: 2.125rem;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-  
-  .actions {
-    display: flex;
-    gap: 4px;
-  }
+  padding: calc(env(safe-area-inset-top) + 20px) 16px 8px;
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--cinnamon);
+}
+
+.title {
+  margin: 14px 0 0;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 2.125rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.actions {
+  display: flex;
+  gap: 4px;
+}

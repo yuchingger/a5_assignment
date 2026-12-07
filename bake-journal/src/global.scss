@@ -10,20 +10,20 @@
  */
 
 /* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+@import '@ionic/angular/css/core.css';
 
 /* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
 
 /* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
 
 /**
  * Ionic Dark Mode
@@ -38,53 +38,53 @@
 
 /* Design */
 :root {
-    /* Fonts */
-    --font-body: 'Nunito', sans-serif;
-    --font-display: 'Pacifico', cursive;
-    --font-hand: 'Caveat', cursive;
+  /* Fonts */
+  --font-body: 'Nunito', sans-serif;
+  --font-display: 'Pacifico', cursive;
+  --font-hand: 'Caveat', cursive;
 
-    /* Base colors */
-    --cream: #FFF8EF;
-    --cocoa: #3B2418; 
-    --cinnamon: #9A5B2E; 
+  /* Base colors */
+  --cream: #fff8ef;
+  --cocoa: #3b2418;
+  --cinnamon: #9a5b2e;
 
-    --font-title: 'Fraunces', Georgia, serif;
-    --cocoa-muted: #6E5444;     
-  
-    /* Background + text */
-    --ion-background-color: var(--cream);
-    --ion-text-color: var(--cocoa);
-    --ion-font-family: var(--font-body);
-  
-    /* Top toolbar */
-    --ion-toolbar-background: var(--cream);
-    --ion-toolbar-color: var(--cocoa);
-  
-    /* Bottom tab bar */
-    --ion-tab-bar-background: var(--cream);
-    --ion-tab-bar-color: #B08D74;
-    --ion-tab-bar-color-selected: var(--cinnamon);
-  
-    /* Primary color */
-    --ion-color-primary: #9A5B2E;
-    --ion-color-primary-rgb: 154, 91, 46;
-    --ion-color-primary-contrast: #ffffff;
-    --ion-color-primary-contrast-rgb: 255, 255, 255;
-    --ion-color-primary-shade: #884f28;
-    --ion-color-primary-tint: #a46b43;
-  }
-  
-  /* title */
-  ion-title {
-    font-family: var(--font-title);
-    font-weight: 600;
-  }
+  --font-title: 'Fraunces', Georgia, serif;
+  --cocoa-muted: #6e5444;
 
-  /* undo bar */
+  /* Background + text */
+  --ion-background-color: var(--cream);
+  --ion-text-color: var(--cocoa);
+  --ion-font-family: var(--font-body);
+
+  /* Top toolbar */
+  --ion-toolbar-background: var(--cream);
+  --ion-toolbar-color: var(--cocoa);
+
+  /* Bottom tab bar */
+  --ion-tab-bar-background: var(--cream);
+  --ion-tab-bar-color: #b08d74;
+  --ion-tab-bar-color-selected: var(--cinnamon);
+
+  /* Primary color */
+  --ion-color-primary: #9a5b2e;
+  --ion-color-primary-rgb: 154, 91, 46;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #884f28;
+  --ion-color-primary-tint: #a46b43;
+}
+
+/* title */
+ion-title {
+  font-family: var(--font-title);
+  font-weight: 600;
+}
+
+/* undo bar */
 ion-toast {
-    --background: var(--cocoa);
-    --color: var(--cream);
-    --button-color: #F3DC7E;
-    --border-radius: 14px;
-    font-family: var(--font-body);
-  }
+  --background: var(--cocoa);
+  --color: var(--cream);
+  --button-color: #f3dc7e;
+  --border-radius: 14px;
+  font-family: var(--font-body);
+}

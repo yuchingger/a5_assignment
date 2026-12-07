@@ -1,15 +1,25 @@
-import { Component, OnInit, computed, signal } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import {
-  NavController, ToastController, IonContent, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonFooter,
-} from '@ionic/angular';
 import { Clipboard } from '@capacitor/clipboard';
-import { RecipeStorage } from '../../services/recipe-storage';
+import {
+  NavController,
+  ToastController,
+  IonContent,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonButtons,
+  IonButton,
+  IonFooter,
+} from '@ionic/angular';
+
+import type { Bake } from '../../models/bake';
+import type { Recipe, Ingredient } from '../../models/recipe';
 import { BakeStorage } from '../../services/bake-storage';
 import { PhotoService } from '../../services/photo';
-import { Recipe, Ingredient } from '../../models/recipe';
-import { Bake } from '../../models/bake';
+import { RecipeStorage } from '../../services/recipe-storage';
 import { parseIngredientList, formatQuantity } from '../../utils/parse-ingredient';
 
 @Component({
@@ -19,6 +29,13 @@ import { parseIngredientList, formatQuantity } from '../../utils/parse-ingredien
   imports: [IonContent, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonFooter, FormsModule],
 })
 export class EditRecipePage implements OnInit {
+  private route = inject(ActivatedRoute);
+  private nav = inject(NavController);
+  private recipeStorage = inject(RecipeStorage);
+  private bakeStorage = inject(BakeStorage);
+  private photos = inject(PhotoService);
+  private toasts = inject(ToastController);
+
   private existing?: Recipe;
   isEditing = signal(false);
 
@@ -42,16 +59,7 @@ export class EditRecipePage implements OnInit {
 
   readonly quantity = formatQuantity;
 
-  constructor(
-    private route: ActivatedRoute,
-    private nav: NavController,
-    private recipeStorage: RecipeStorage,
-    private bakeStorage: BakeStorage,
-    private photos: PhotoService,
-    private toasts: ToastController,
-  ) {}
-
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     const id = this.route.snapshot.paramMap.get('id');
     if (!id) return;
     const r = await this.recipeStorage.get(id);
@@ -70,27 +78,27 @@ export class EditRecipePage implements OnInit {
   }
 
   // Photo
-  async addPhoto(from: 'camera' | 'album') {
+  async addPhoto(from: 'camera' | 'album'): Promise<void> {
     const photo = await this.photos.pick(from);
     if (photo) this.coverPhoto.set(photo);
   }
 
-  removePhoto() {
+  removePhoto(): void {
     this.coverPhoto.set(undefined);
   }
 
   // Ingredients
-  addIngredients(text: string) {
+  addIngredients(text: string): void {
     const parsed = parseIngredientList(text);
     if (parsed.length) this.ingredients.update((list) => [...list, ...parsed]);
   }
 
-  addTyped() {
+  addTyped(): void {
     this.addIngredients(this.newIngredient());
     this.newIngredient.set('');
   }
 
-  onIngredientPaste(event: ClipboardEvent) {
+  onIngredientPaste(event: ClipboardEvent): void {
     const text = event.clipboardData?.getData('text') ?? '';
     if (text.includes('\n')) {
       event.preventDefault();
@@ -98,23 +106,21 @@ export class EditRecipePage implements OnInit {
     }
   }
 
-  removeIngredient(index: number) {
+  removeIngredient(index: number): void {
     this.ingredients.update((list) => list.filter((_, i) => i !== index));
   }
 
-  async pasteIngredients() {
+  async pasteIngredients(): Promise<void> {
     const text = await this.readClipboard();
     if (text) this.addIngredients(text);
   }
 
   // Steps
 
-  async pasteSteps() {
+  async pasteSteps(): Promise<void> {
     const text = await this.readClipboard();
     if (!text) return;
-    this.stepsText.update((current) =>
-      (current.trim() ? current.trimEnd() + '\n' : '') + text.trim(),
-    );
+    this.stepsText.update((current) => (current.trim() ? current.trimEnd() + '\n' : '') + text.trim());
   }
 
   private async readClipboard(): Promise<string> {
@@ -129,7 +135,7 @@ export class EditRecipePage implements OnInit {
   }
 
   // Save / cancel
-  async save() {
+  async save(): Promise<void> {
     this.submitted.set(true);
     if (!this.name().trim() || this.ingredients().length === 0) return;
 
@@ -149,12 +155,12 @@ export class EditRecipePage implements OnInit {
     this.goBack();
   }
 
-  cancel() {
+  cancel(): void {
     this.goBack();
   }
 
   // undo
-  async deleteRecipe() {
+  async deleteRecipe(): Promise<void> {
     if (!this.existing) return;
     const recipe = this.existing;
 
@@ -169,18 +175,24 @@ export class EditRecipePage implements OnInit {
       duration: 6000,
       position: 'bottom',
       buttons: [
-        { text: 'Undo', role: 'cancel', handler: () => { void this.restore(recipe, bakes); } },
+        {
+          text: 'Undo',
+          role: 'cancel',
+          handler: () => {
+            void this.restore(recipe, bakes);
+          },
+        },
       ],
     });
     await toast.present();
   }
 
-  private async restore(recipe: Recipe, bakes: Bake[]) {
+  private async restore(recipe: Recipe, bakes: Bake[]): Promise<void> {
     await this.recipeStorage.save(recipe);
     await Promise.all(bakes.map((b) => this.bakeStorage.save(b)));
   }
 
-  private goBack() {
+  private goBack(): void {
     this.nav.navigateBack(this.existing ? `/recipes/${this.existing.id}` : '/tabs/recipes');
   }
 }
