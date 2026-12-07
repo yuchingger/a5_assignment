@@ -2,7 +2,7 @@
 ## Authors
 Names: Yu-Ching Ger
 
-Emails: yuchingg
+Emails: yuchingg@uci.edu
 
 Note: the README template uses the word "app" to mean the "website" OR "mobile app" you build for this project.
 
