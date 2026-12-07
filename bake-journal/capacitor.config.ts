@@ -1,9 +1,10 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'bake-journal',
-  webDir: 'www'
+  appId: 'com.yuching.bakejournal',
+  appName: 'Bake Journal',
+  webDir: 'www',
 };
 
 export default config;
+
