@@ -79,3 +79,12 @@
     font-family: var(--font-title);
     font-weight: 600;
   }
+
+  /* undo bar */
+ion-toast {
+    --background: var(--cocoa);
+    --color: var(--cream);
+    --button-color: #F3DC7E;
+    --border-radius: 14px;
+    font-family: var(--font-body);
+  }

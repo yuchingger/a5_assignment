@@ -1,9 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { db } from './db';
 import { Recipe } from '../models/recipe';
 
 @Injectable({ providedIn: 'root' })
 export class RecipeStorage {
+  readonly version = signal(0);
   async getAll(): Promise<Recipe[]> {
     const all = await (await db).getAllFromIndex('recipes', 'by-updated');
     return all.reverse();
@@ -22,10 +23,12 @@ export class RecipeStorage {
       updatedAt: now,
     } as Recipe;
     await (await db).put('recipes', saved);
+    this.version.update((v) => v + 1);
     return saved;
   }
 
   async delete(id: string): Promise<void> {
     await (await db).delete('recipes', id);
+    this.version.update((v) => v + 1);
   }
 }

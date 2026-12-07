@@ -2,12 +2,14 @@ import { Component, OnInit, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import {
-  NavController, IonContent, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonFooter,
+  NavController, ToastController, IonContent, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonFooter,
 } from '@ionic/angular';
 import { Clipboard } from '@capacitor/clipboard';
 import { RecipeStorage } from '../../services/recipe-storage';
+import { BakeStorage } from '../../services/bake-storage';
 import { PhotoService } from '../../services/photo';
 import { Recipe, Ingredient } from '../../models/recipe';
+import { Bake } from '../../models/bake';
 import { parseIngredientList, formatQuantity } from '../../utils/parse-ingredient';
 
 @Component({
@@ -44,7 +46,9 @@ export class EditRecipePage implements OnInit {
     private route: ActivatedRoute,
     private nav: NavController,
     private recipeStorage: RecipeStorage,
+    private bakeStorage: BakeStorage,
     private photos: PhotoService,
+    private toasts: ToastController,
   ) {}
 
   async ngOnInit() {
@@ -66,7 +70,6 @@ export class EditRecipePage implements OnInit {
   }
 
   // Photo
-
   async addPhoto(from: 'camera' | 'album') {
     const photo = await this.photos.pick(from);
     if (photo) this.coverPhoto.set(photo);
@@ -77,7 +80,6 @@ export class EditRecipePage implements OnInit {
   }
 
   // Ingredients
-
   addIngredients(text: string) {
     const parsed = parseIngredientList(text);
     if (parsed.length) this.ingredients.update((list) => [...list, ...parsed]);
@@ -106,6 +108,7 @@ export class EditRecipePage implements OnInit {
   }
 
   // Steps
+
   async pasteSteps() {
     const text = await this.readClipboard();
     if (!text) return;
@@ -148,6 +151,33 @@ export class EditRecipePage implements OnInit {
 
   cancel() {
     this.goBack();
+  }
+
+  // undo
+  async deleteRecipe() {
+    if (!this.existing) return;
+    const recipe = this.existing;
+
+    const bakes = await this.bakeStorage.getForRecipe(recipe.id);
+    await this.recipeStorage.delete(recipe.id);
+    await Promise.all(bakes.map((b) => this.bakeStorage.delete(b.id)));
+
+    this.nav.navigateRoot('/tabs/recipes');
+
+    const toast = await this.toasts.create({
+      message: `Deleted “${recipe.name}”`,
+      duration: 6000,
+      position: 'bottom',
+      buttons: [
+        { text: 'Undo', role: 'cancel', handler: () => { void this.restore(recipe, bakes); } },
+      ],
+    });
+    await toast.present();
+  }
+
+  private async restore(recipe: Recipe, bakes: Bake[]) {
+    await this.recipeStorage.save(recipe);
+    await Promise.all(bakes.map((b) => this.bakeStorage.save(b)));
   }
 
   private goBack() {

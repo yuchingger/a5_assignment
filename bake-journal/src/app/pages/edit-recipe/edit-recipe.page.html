@@ -9,6 +9,7 @@
 
 <ion-content>
   <div class="form">
+
     <!-- Photo -->
     <div class="photo">
       @if (coverPhoto()) {
@@ -50,7 +51,7 @@
       <p id="name-error" class="error">Give your recipe a name.</p>
     }
 
-    <!-- Makes in _ hr _ min -->
+    <!-- Makes _ in _ hr _ min -->
     <p class="makes">
       Makes
       <input class="token token--num" type="number" inputmode="numeric" min="0"
@@ -157,6 +158,11 @@
         }
       </p>
     </section>
+
+    <!-- Delete -->
+    @if (isEditing()) {
+      <button type="button" class="delete-btn" (click)="deleteRecipe()">Delete recipe</button>
+    }
   </div>
 </ion-content>
 
